@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Who’s coming? | Winter Analytics Summit 2027</title>
+    <meta
+      name="description"
+      content="Explore the countries, roles and analytics experience of Winter Analytics Summit 2027 registrants."
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="snapshot.js" defer></script>
+    <script src="sample.js" defer></script>
+    <script src="assets/world.js" defer></script>
+    <script src="map.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-people" viewBox="0 0 24 24">
+        <circle cx="9" cy="7.5" r="3.5" />
+        <path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 4a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5v1" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+        <path d="M3 9h18M3 15h18" />
+      </symbol>
+      <symbol id="i-buildings" viewBox="0 0 24 24">
+        <path
+          d="M3 21V4q0-1 1-1h9q1 0 1 1v17m0-13h6q1 0 1 1v12M2 21h20M7 7h.5m3 0h.5M7 11h.5m3 0h.5M7 15h.5m3 0h.5M17.5 12h.3m-.3 4h.3M8 21v-2h2v2"
+        />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M3 20h18M6 16v-3m6 3V9m6 7V4" stroke-width="2.4" />
+      </symbol>
+      <symbol id="i-date" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M16 3v4M8 3v4M3 10h18" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.4" />
+        <path d="M12 16.5V11m0-3.5v.1" stroke-width="2.3" />
+      </symbol>
+      <symbol id="i-print" viewBox="0 0 24 24">
+        <path
+          d="M6 8V3h12v5m0 9h2a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h2m0-3h12v7H6Zm12-3h.1"
+        />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.6 9a8.6 8.6 0 1 1 .7 8M3 3v6h6" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24">
+        <path d="M3 7h5m4 0h9M3 17h9m4 0h5" />
+        <circle cx="10" cy="7" r="2.3" />
+        <circle cx="14" cy="17" r="2.3" />
+      </symbol>
+    </svg>
+
+    <header class="hero">
+      <div class="frame">
+        <div class="top">
+          <div class="brand">
+            <img src="assets/mark.svg" alt="" width="36" height="36" />
+            <span>Winter Analytics Summit <b>2027</b></span>
+          </div>
+          <nav aria-label="Dashboard tools">
+            <button id="about">
+              <svg><use href="#i-info" /></svg>About the data
+            </button>
+            <button id="print">
+              <svg><use href="#i-print" /></svg>Print summary
+            </button>
+          </nav>
+        </div>
+        <h1>Who’s coming<span>?</span></h1>
+        <p class="date">
+          <svg><use href="#i-date" /></svg><span id="asOf"></span>
+        </p>
+      </div>
+    </header>
+    <main class="frame">
+      <noscript>Please enable JavaScript to explore registrations.</noscript>
+      <section class="stats card" aria-label="Summit totals">
+        <div>
+          <span class="icon blue"
+            ><svg><use href="#i-people" /></svg
+          ></span>
+          <div><strong id="total">–</strong><span>Registrations</span></div>
+        </div>
+        <div>
+          <span class="icon green"
+            ><svg><use href="#i-globe" /></svg
+          ></span>
+          <div><strong id="countries">–</strong><span>Countries</span></div>
+        </div>
+        <div>
+          <span class="icon purple"
+            ><svg><use href="#i-buildings" /></svg
+          ></span>
+          <div><strong id="organizations">–</strong><span>Organizations</span></div>
+        </div>
+        <div>
+          <span class="icon orange"
+            ><svg><use href="#i-chart" /></svg
+          ></span>
+          <div><strong id="median">–</strong><span>Median experience</span></div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Explore registrations">
+        <div id="controls">
+          <div id="filters" hidden>
+            <svg aria-hidden="true"><use href="#i-filter" /></svg>
+            <select id="region" aria-label="Region"></select>
+            <select id="role" aria-label="Role"></select>
+            <select id="band" aria-label="Analytics experience"></select>
+            <button id="reset">
+              <svg><use href="#i-reset" /></svg>Reset
+            </button>
+          </div>
+          <h2 id="overview">Audience overview</h2>
+        </div>
+        <label class="switch" title="Try combined filters with 350 fictional registrations"
+          ><input type="checkbox" role="switch" id="demo" autocomplete="off" /><span></span>Sample
+          data</label
+        >
+      </section>
+      <div id="status" role="status" hidden></div>
+      <div class="geo grid">
+        <section id="mapCard" class="card">
+          <div class="heading">
+            <h2 id="mapTitle">Registration map</h2>
+            <div class="map-tools">
+              <button class="clearPlace" hidden>Clear selection</button>
+              <button id="expand" class="square" title="Expand map" aria-label="Expand map">
+                <svg><use href="#i-expand" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="map-frame">
+            <svg id="map" aria-labelledby="mapTitle" viewBox="0 0 1080 429" role="group">
+              <g id="terrain"></g>
+              <g id="markers"></g>
+            </svg>
+            <div class="map-buttons">
+              <button id="zoomIn" title="Zoom in" aria-label="Zoom in">
+                <svg><use href="#i-plus" /></svg>
+              </button>
+              <button id="zoomOut" title="Zoom out" aria-label="Zoom out">
+                <svg><use href="#i-minus" /></svg>
+              </button>
+              <button id="home" title="Reset map view" aria-label="Reset map view">
+                <svg><use href="#i-reset" /></svg>
+              </button>
+            </div>
+            <div id="tip" class="tip" hidden></div>
+          </div>
+          <div id="mapNote" class="note" aria-live="polite"></div>
+        </section>
+
+        <section class="card locations">
+          <div class="heading">
+            <h2>Locations</h2>
+            <div class="segmented" role="group" aria-label="Group locations by">
+              <button id="byCountry" aria-pressed="true">Country</button>
+              <button id="byRegion" aria-pressed="false">Region</button>
+            </div>
+          </div>
+          <div id="places"></div>
+          <div class="location-foot">
+            <span id="locationTotal"></span><button id="allPlaces" hidden>View all</button>
+          </div>
+        </section>
+      </div>
+      <div class="grid pair">
+        <section class="card breakdown">
+          <div class="heading">
+            <h2>Role groups</h2>
+            <button class="clear" id="clearRole" hidden>Clear role</button>
+          </div>
+          <div class="role-body">
+            <div class="donut">
+              <svg viewBox="0 0 120 120" id="donut" aria-hidden="true"></svg>
+              <div id="donutCenter"></div>
+            </div>
+            <div id="roles"></div>
+          </div>
+          <div class="note" id="roleNote" role="status"></div>
+        </section>
+        <section class="card breakdown">
+          <div class="heading">
+            <h2>Years in analytics</h2>
+            <button class="clear" id="clearBand" hidden>Clear experience</button>
+          </div>
+          <div id="experience"></div>
+          <div class="note" id="bandNote" role="status"></div>
+        </section>
+      </div>
+      <section class="card trend">
+        <div class="heading">
+          <h2>Registrations over time</h2>
+          <div class="segmented" role="group" aria-label="Timeline type">
+            <button id="cumulative" aria-pressed="true">Cumulative</button>
+            <button id="daily" aria-pressed="false">Daily</button>
+          </div>
+        </div>
+        <div
+          id="timeline"
+          tabindex="0"
+          role="group"
+          aria-label="All registrations over time. Use left and right arrows for daily values."
+        >
+          <svg id="plot" aria-hidden="true"></svg>
+          <div id="timeTip" class="tip" role="status" hidden></div>
+        </div>
+        <div class="note" id="trendNote"></div>
+      </section>
+      <footer>
+        <span>Winter Analytics Summit 2027</span
+        ><a href="https://www.winteranalyticssummit.com/" target="_blank" rel="noopener noreferrer"
+          >Summit website ↗</a
+        >
+      </footer>
+    </main>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <div class="heading">
+        <h2 id="modalTitle"></h2>
+        <button class="square" id="closeModal" aria-label="Close">
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <dialog id="bigMap" aria-label="Expanded registration map"></dialog>
+  </body>
+</html>

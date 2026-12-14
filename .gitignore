@@ -1,0 +1,22 @@
+# Keep source exports, credentials and organizer-only previews out of Git.
+*.[xX][lL][sS]*
+*.[cC][sS][vV]
+*.tsv
+*.ods
+*.pem
+*.key
+.env*
+.dev.vars*
+*credentials*.json
+*service*account*.json
+*token*.json
+private/
+organizer/
+.wrangler/
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db

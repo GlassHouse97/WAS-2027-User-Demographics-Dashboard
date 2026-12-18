@@ -20,13 +20,17 @@
       const tag = document.createElement("b");
       tag.textContent = kit.label;
       const message = !current
-        ? "Drop your saved workbook anywhere on the dashboard. Your changes stay on this device."
+        ? "Edit WAS-2027-demo.xlsx and save it. Drop it here or choose Open Excel file to see your changes."
         : current.handle
           ? "Save in Excel and switch back here to see changes."
           : "Drop the file again after saving to see your latest changes.";
       byId("status").replaceChildren(tag, message);
     },
     about: [
+      [
+        "Using your Excel file",
+        "Edit the Registrations tab in WAS-2027-demo.xlsx and save it. Click Open Excel file or drag the saved workbook onto this page. Each time you reopen the dashboard, choose your file again to see your edits.",
+      ],
       [
         "The demo",
         "The starting workbook contains 350 fictional registrations. Each row counts once. Your file stays in this tab and nothing is uploaded.",

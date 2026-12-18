@@ -1,4 +1,4 @@
-"""Build the two-file, offline team demo from an explicit list of project assets."""
+"""Build the offline team demo from an explicit list of project assets."""
 
 import base64
 import hashlib
@@ -12,6 +12,7 @@ DEMO = ROOT / "demo"
 PUBLIC = ROOT / "public"
 OUTPUT = ROOT / "dist"
 BOOK = DEMO / "WAS-2027-demo.xlsx"
+GUIDE = DEMO / "README - Start Here.txt"
 # The kit must only ever contain the reviewed fictional workbook.
 BOOK_SHA = "de6e2fc8ef13abb47a040466204ed0f19d4ee1b9f5faa580df92bdc0d99ea77a"
 XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -106,6 +107,7 @@ if __name__ == "__main__":
     OUTPUT.mkdir(exist_ok=True)
     (OUTPUT / "dashboard.html").write_bytes(content)
     with ZipFile(OUTPUT / "WAS-2027-volunteer-demo.zip", "w", compression=ZIP_DEFLATED) as kit:
+        kit.writestr(GUIDE.name, read(GUIDE).replace("\n", "\r\n"))
         kit.writestr("dashboard.html", content)
         kit.writestr(BOOK.name, book)
     print("Built dist/dashboard.html and dist/WAS-2027-volunteer-demo.zip")

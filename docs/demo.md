@@ -1,9 +1,10 @@
 # Offline Excel demo
 
-[Download the two-file kit](https://github.com/GlassHouse97/WAS-2027-User-Demographics-Dashboard/releases/latest/download/WAS-2027-volunteer-demo.zip) to use it directly. It works offline. Only the standalone edition includes the spreadsheet reader.
+[Download the demo kit](https://github.com/GlassHouse97/WAS-2027-User-Demographics-Dashboard/releases/latest/download/WAS-2027-volunteer-demo.zip) to use it directly. It works offline. Only the standalone edition includes the spreadsheet reader.
 
 ## Files
 
+- [README - Start Here.txt](../demo/README%20-%20Start%20Here.txt) explains how to open the dashboard and see changes from the Excel workbook.
 - [WAS-2027-demo.xlsx](../demo/WAS-2027-demo.xlsx) contains 350 fictional registrations. Each nonempty registration row counts once. The ID column is a label. The dashboard counts unique nonblank organization IDs.
 - [reader.js](../demo/reader.js) reads the Registrations sheet or the [original CSV](../demo/fictional-registrations.csv). It recalculates geography from Country and experience bands from Years in Analytics. Custom role names appear directly in the charts.
 - [kit.js](../demo/kit.js) handles opening a file, returning to the original view and refreshing the charts. When the browser provides a [readable file handle](https://developer.mozilla.org/en-US/docs/Web/API/FileSystemFileHandle/getFile), switching back to the tab checks for a newer save. Other browsers can reload a file by dropping or selecting it again. Opening a new tab starts from the fictional sample.

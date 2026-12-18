@@ -2,7 +2,7 @@
 
 **[Download the Excel + dashboard demo](https://github.com/GlassHouse97/WAS-2027-User-Demographics-Dashboard/releases/latest/download/WAS-2027-volunteer-demo.zip)** · [About the demo](demo/README.md)
 
-The same dashboard we played with at the meeting, with 350 fictional registrations you can change. Unzip the two files, edit the workbook in Excel, save it, then drop it onto the open `dashboard.html` page. The map, charts and totals update right there. Everyone gets their own copy.
+The demo from our meeting includes 350 fictional registrations you can change. Unzip the download and open **README - Start Here.txt** for a quick guide. Open `dashboard.html` in a browser, then drop your saved Excel workbook onto the page to see the map, charts and totals change. Everyone gets their own copy.
 
 ## Summit dashboard
 

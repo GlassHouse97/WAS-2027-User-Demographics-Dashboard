@@ -2,7 +2,7 @@
 
 Publish only the contents of `public/`. Python prepares the snapshot before publication. The web host serves files and needs no Google credentials, workbook, database or Python runtime.
 
-**Check the audience before publishing.** Anyone with site access can download every file in `public/`, including data behind filters. The private GitHub repository does not restrict website visitors. Review small groups for identifiability and use a restricted host for an internal demo.
+**Check the audience before publishing.** This GitHub repository is public. Anyone can download its files, including earlier commits. Anyone with site access can also download every file in `public/`, including data behind filters. Review small groups for identifiability before committing a snapshot. Keep organizer previews outside the repository and the public site.
 
 ## Test Cloudflare locally
 

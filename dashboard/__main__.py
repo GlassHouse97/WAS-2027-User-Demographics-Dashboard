@@ -9,7 +9,8 @@ from zipfile import BadZipFile
 
 from openpyxl.utils.exceptions import InvalidFileException
 
-from .summary import PUBLIC, ROOT, sample_tickets, summarize
+from .demo import DEMO_CSV, demo_files
+from .summary import PUBLIC, ROOT, summarize
 from .tickets import UNKNOWN, read_tickets
 
 
@@ -58,12 +59,17 @@ def main() -> None:
     cli.add_argument(
         "--organizer", action="store_true", help="Create a local-only preview with linked filters"
     )
-    cli.add_argument("--sample", action="store_true", help="Regenerate the fictional audience only")
+    cli.add_argument(
+        "--sample", action="store_true", help="Regenerate the fictional dashboard data and team CSV"
+    )
     args = cli.parse_args()
     if args.sample:
         if args.workbook or args.organizer:
             cli.error("Use --sample on its own.")
-        write_data(PUBLIC / "sample.js", "SAMPLE", summarize(sample_tickets(), linked=True))
+        summary, csv_data = demo_files()
+        DEMO_CSV.parent.mkdir(exist_ok=True)
+        DEMO_CSV.write_bytes(csv_data)
+        write_data(PUBLIC / "sample.js", "SAMPLE", summary)
     elif args.workbook:
         try:
             build(args.workbook, args.organizer)

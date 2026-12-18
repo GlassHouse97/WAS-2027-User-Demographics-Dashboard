@@ -1,5 +1,9 @@
 # Who’s coming to Winter Analytics Summit 2027?
 
+**Here from the volunteer meeting? [Start with the team demo](demo/README.md).** Explore the 350 fictional registrations we used together. You can [view the rows](demo/fictional-registrations.csv), [download the CSV](https://github.com/GlassHouse97/WAS-2027-User-Demographics-Dashboard/releases/download/volunteer-demo-v1/fictional-registrations.csv) or [get the offline demo kit](https://github.com/GlassHouse97/WAS-2027-User-Demographics-Dashboard/releases/download/volunteer-demo-v1/WAS-2027-volunteer-demo.zip) without a GitHub account. Ideas and screenshots are welcome in the team chat.
+
+The full project below includes a separate summary of real ticket sales. Use the **fictional CSV** for experiments and AI tools. Keep ticket exports, organizer files and credentials private. This repository and its history are public.
+
 Explore where registrants are based, what they do and how many years they’ve worked in analytics. The dashboard also shows daily and cumulative registrations. **Open `public/index.html` in a browser** for an offline demo. No installation or network connection is needed to view it.
 
 ![Winter Analytics Summit dashboard with the sample data switch off](docs/preview.png)
@@ -33,7 +37,7 @@ $tickets = Join-Path $HOME "Downloads\Ticket Sales.xlsx"
 Start-Process .\public\index.html
 ```
 
-The first dashboard command updates only `public/snapshot.js`. The second is optional and creates or refreshes a separate organizer copy. Rerun it after changing the UI. On macOS or Linux use `.venv/bin/python` and the appropriate export path. To regenerate the fictional dataset independently, use `python -m dashboard --sample`.
+The first dashboard command updates only `public/snapshot.js`. The second is optional and creates or refreshes a separate organizer copy. Rerun it after changing the UI. On macOS or Linux use `.venv/bin/python` and the appropriate export path. To regenerate just the fictional dashboard sample and its matching [team CSV](demo/fictional-registrations.csv), use `python -m dashboard --sample`. The versioned demo kit stays fixed to the meeting demo.
 
 1. Review the counts of missing values and unclassified titles printed by Python. Confirm the sheet contains only sales for this event. Reconcile the total and latest sale with the source.
 2. Review `git diff -- public/snapshot.js`. Ensure the public file contains only overall numbers and separate breakdowns. Consider whether single-country or small category counts are appropriate for the intended audience.
@@ -63,6 +67,7 @@ The [summary builder](dashboard/summary.py) creates separate totals for the shar
 Deploy **only `public/`**. Python handles the workbook and statistics. The static HTML, CSS, SVG and JavaScript handle browser interaction, including offline use and hosting under a subdirectory. No Python server or database is needed on the host.
 
 - [Cloudflare Workers and other static hosts](docs/hosting.md)
+- [Test a read-only Google Sheets refresh with the team](docs/google-sheets.md)
 - [A short voluntary survey and two future charts](docs/survey.md)
 - [A Python exercise using fictional registrations](docs/seminar.md)
 - [Map sources and rebuild instructions](docs/map.md)

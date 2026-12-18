@@ -1,8 +1,12 @@
 # Who’s coming to Winter Analytics Summit 2027?
 
-**Here from the volunteer meeting? [Start with the team demo](demo/README.md).** Explore the 350 fictional registrations we used together. You can [view the rows](demo/fictional-registrations.csv), [download the CSV](https://github.com/GlassHouse97/WAS-2027-User-Demographics-Dashboard/releases/download/volunteer-demo-v1/fictional-registrations.csv) or [get the offline demo kit](https://github.com/GlassHouse97/WAS-2027-User-Demographics-Dashboard/releases/download/volunteer-demo-v1/WAS-2027-volunteer-demo.zip) without a GitHub account. Ideas and screenshots are welcome in the team chat.
+**[Download the Excel + dashboard demo](https://github.com/GlassHouse97/WAS-2027-User-Demographics-Dashboard/releases/latest/download/WAS-2027-volunteer-demo.zip)** · [About the demo](demo/README.md)
 
-The full project below includes a separate summary of real ticket sales. Use the **fictional CSV** for experiments and AI tools. Keep ticket exports, organizer files and credentials private. This repository and its history are public.
+The same dashboard we played with at the meeting, with 350 fictional registrations you can change. Unzip the two files, edit the workbook in Excel, save it, then drop it onto the open `dashboard.html` page. The map, charts and totals update right there. Everyone gets their own copy.
+
+## Summit dashboard
+
+The full project below includes a separate summary of real ticket sales. The repository and its history are public. Keep ticket exports, organizer files and credentials private.
 
 Explore where registrants are based, what they do and how many years they’ve worked in analytics. The dashboard also shows daily and cumulative registrations. **Open `public/index.html` in a browser** for an offline demo. No installation or network connection is needed to view it.
 
@@ -13,7 +17,7 @@ Explore where registrants are based, what they do and how many years they’ve w
 | Audience | What to open | What it shows |
 | --- | --- | --- |
 | Attendees and sponsors | `public/index.html` | Separate ticket summaries by location, role group, experience and day. Choose a country on the map, switch to regions, or select a category to see its share. |
-| Seminar or platform demo | Turn on **Sample data** | 350 fictional registrations with combined filters. Try **Asia**, **Analytics & data** and **0–2 years** together. Turn it off to return to the ticket snapshot. |
+| Built-in sample | Turn on **Sample data** | 350 fictional registrations with linked filters. The [downloadable edition](https://github.com/GlassHouse97/WAS-2027-User-Demographics-Dashboard/releases/latest/download/WAS-2027-volunteer-demo.zip) also supports local Excel edits. |
 | Organizers only | Build `organizer/index.html` below | Combined filters on real data. This folder is excluded from Git and the hosting configuration. Keep it private, including on synced drives. |
 
 In the two views with linked filters, the count above the map matches every selection. Each chart applies the other filters so alternative choices stay visible. For instance, choosing a role updates the map and experience bars while all available roles remain visible. The four figures at the top and the timeline always describe the full event.
@@ -37,7 +41,7 @@ $tickets = Join-Path $HOME "Downloads\Ticket Sales.xlsx"
 Start-Process .\public\index.html
 ```
 
-The first dashboard command updates only `public/snapshot.js`. The second is optional and creates or refreshes a separate organizer copy. Rerun it after changing the UI. On macOS or Linux use `.venv/bin/python` and the appropriate export path. To regenerate just the fictional dashboard sample and its matching [team CSV](demo/fictional-registrations.csv), use `python -m dashboard --sample`. The versioned demo kit stays fixed to the meeting demo.
+The first dashboard command updates only `public/snapshot.js`. The second is optional and creates or refreshes a separate organizer copy. Rerun it after changing the UI. On macOS or Linux use `.venv/bin/python` and the appropriate export path. The separate [demo build](docs/demo.md) uses a fictional workbook and can run entirely offline.
 
 1. Review the counts of missing values and unclassified titles printed by Python. Confirm the sheet contains only sales for this event. Reconcile the total and latest sale with the source.
 2. Review `git diff -- public/snapshot.js`. Ensure the public file contains only overall numbers and separate breakdowns. Consider whether single-country or small category counts are appropriate for the intended audience.
@@ -67,9 +71,9 @@ The [summary builder](dashboard/summary.py) creates separate totals for the shar
 Deploy **only `public/`**. Python handles the workbook and statistics. The static HTML, CSS, SVG and JavaScript handle browser interaction, including offline use and hosting under a subdirectory. No Python server or database is needed on the host.
 
 - [Cloudflare Workers and other static hosts](docs/hosting.md)
-- [Test a read-only Google Sheets refresh with the team](docs/google-sheets.md)
+- [Proposed read-only Google Sheets connection](docs/google-sheets.md)
 - [A short voluntary survey and two future charts](docs/survey.md)
-- [A Python exercise using fictional registrations](docs/seminar.md)
+- [Offline demo source and build](docs/demo.md)
 - [Map sources and rebuild instructions](docs/map.md)
 
 Map data comes from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/). Bundled [flag-icons 7.8.0](https://github.com/lipis/flag-icons) graphics use the [MIT license](public/assets/flags/LICENSE). Countries without a bundled flag display their ISO code. The local [Nunito](public/assets/fonts/OFL-Nunito.txt) and [Open Sans](public/assets/fonts/OFL-Open-Sans.txt) fonts use the SIL Open Font License.

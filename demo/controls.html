@@ -1,0 +1,17 @@
+<div class="files">
+  <a id="getWorkbook" download="WAS-2027-demo.xlsx" href="WORKBOOK_URL">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg>
+    Get workbook
+  </a>
+  <button id="restoreDemo" hidden>
+    <svg aria-hidden="true"><use href="#i-reset" /></svg>Original demo
+  </button>
+  <button id="chooseFile">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M3 9h18M3 15h18M10 9v12" />
+    </svg>
+    Open Excel file
+  </button>
+  <input hidden type="file" id="localFile" accept=".xlsx,.csv" />
+</div>

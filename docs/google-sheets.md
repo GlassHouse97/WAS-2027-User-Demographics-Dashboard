@@ -1,14 +1,8 @@
-# A first Google Sheets test for the team
+# Proposed Google Sheets connection
 
 The dashboard currently reads a snapshot built from an Excel export. This is a plan for testing a read-only refresh. No Google account is connected to the dashboard.
 
-## Try this with the fictional registrations
-
-1. **One volunteer** imports the [fictional CSV](https://github.com/GlassHouse97/WAS-2027-User-Demographics-Dashboard/releases/download/volunteer-demo-v1/fictional-registrations.csv) into a new, blank Google spreadsheet. Make a pivot table with `role_group` as rows and a count of `registration_id` as values. Expect **350** registrations overall and **144** in **Analytics & data**.
-2. **A second volunteer** checks the demo with linked filters enabled. Select **Asia**, **Analytics & data** and **0–2 years**. The selection above the map should show **5**. Apply the same filters to the spreadsheet and compare.
-3. **A volunteer who wants to code** can build a Python reader for that test sheet. Map each row to a [Ticket](../dashboard/tickets.py) using the registration date, country code, existing role group, numeric years and fictional organization ID. Compare [summarize(tickets)](../dashboard/summary.py) with `summarize(sample_tickets())`. They should match exactly.
-
-In a copy of the test sheet, clear one experience value. The total should stay at 350 and one registration should appear under **Not reported**. Share the steps and any mismatch with the team. These checks test the dashboard, and the fictional numbers tell us nothing about actual attendees.
+The [Excel demo](../demo/README.md) runs independently. Any future integration can use a private test sheet of invented ticket rows before accessing real data.
 
 ## Before connecting real registrations
 

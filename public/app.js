@@ -17,9 +17,11 @@ const colors = ["#4868e5", "#12b5ab", "#9970e6", "#f3a450", "#4c9dd8", "#cd6499"
 const state = { region: "", country: "", role: "", band: "", regional: false, daily: false };
 const map = createMap(selectCountry);
 const modal = $("modal");
+// The downloadable edition provides its own local workbook controls and data.
+const demoKit = window.demoKit;
 let data, days, trendIndex, drawCursor;
 
-// No workbook text is used for markup. Names and options come from controlled vocabularies.
+// Workbook labels are always text, never markup.
 function node(tag, cls, label) {
   const el = document.createElement(tag);
   el.className = cls;
@@ -55,12 +57,13 @@ function reset() {
   render();
 }
 function load() {
-  const sample = $("demo").checked;
-  data = sample ? SAMPLE : SNAPSHOT;
+  const sample = $("demo")?.checked;
+  data = demoKit?.summary ?? (sample ? SAMPLE : SNAPSHOT);
   const end = Object.keys(data.daily).at(-1);
   text(
     "asOf",
-    sample ? "Sample audience · Fictional registrations" : "Ticket sales through " + dayLabel(end, true),
+    demoKit?.caption ??
+      (sample ? "Sample audience · Fictional registrations" : "Ticket sales through " + dayLabel(end, true)),
   );
   text("total", num(data.total));
   text("countries", num(Object.keys(data.countries).filter((c) => c !== "ZZ").length));
@@ -93,7 +96,7 @@ function facets() {
   if (!data.groups)
     return { places: data.countries, roles: data.roles, bands: data.experience, total: data.total };
   const places = {},
-    roles = {},
+    roles = Object.create(null),
     bands = Object.fromEntries(Object.keys(data.experience).map((b) => [b, 0]));
   let total = 0;
   for (const [code, role, band, n] of data.groups) {
@@ -125,7 +128,7 @@ function render() {
     }
     $("reset").disabled = !active.length;
     $("status").replaceChildren(
-      node("b", "", $("demo").checked ? "Fictional sample" : "Organizer preview"),
+      node("b", "", demoKit?.label ?? ($("demo").checked ? "Fictional sample" : "Organizer preview")),
       num(total) +
         " of " +
         registrations(data.total) +
@@ -134,6 +137,7 @@ function render() {
           ? ". No matches. Clear a filter to try again."
           : ". The totals above and timeline cover the full event."),
     );
+    if (demoKit && !active.length) demoKit.showStatus();
   }
   drawLocations(places);
   drawRoles(roles);
@@ -195,7 +199,9 @@ function drawLocations(places) {
       if (places[key].flag) {
         const flag = node("img", "flag");
         flag.alt = "";
-        flag.src = "assets/flags/" + key.toLowerCase() + ".svg";
+        flag.src = demoKit
+          ? DEMO_FLAGS[key.toLowerCase()]
+          : "assets/flags/" + key.toLowerCase() + ".svg";
         line.append(flag);
       } else line.append(node("span", "code", key === "ZZ" ? "–" : key));
       btn.onpointerenter = () => map.hover(key, false);
@@ -303,7 +309,9 @@ function drawRoles(counts) {
     selected
       ? detail(selected, counts[selected] || 0, total)
       : total
-        ? "Each job title is counted in one group using keywords."
+        ? demoKit
+          ? "One role group per registration."
+          : "Each job title is counted in one group using keywords."
         : "No roles match these filters.",
   );
 }
@@ -501,7 +509,7 @@ function showDialog(title, children) {
   modal.scrollTop = 0;
 }
 $("about").onclick = () => {
-  const sections = [
+  const sections = demoKit?.about ?? [
     [
       "What counts as a registration?",
       "Each positive ticket sale counts once. A purchase may cover someone else or repeat a previous purchase. These numbers describe ticket records and can differ from actual attendance. The date is the latest sale in the imported snapshot.",
@@ -530,7 +538,7 @@ $("about").onclick = () => {
     sections.flatMap(([title, copy]) => [node("h3", "", title), node("p", "", copy)]),
   );
 };
-$("demo").onchange = load;
+if (!demoKit) $("demo").onchange = load;
 $("reset").onclick = reset;
 $("byCountry").onclick = () => {
   state.regional = false;

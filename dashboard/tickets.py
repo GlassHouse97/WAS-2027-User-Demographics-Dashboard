@@ -31,6 +31,8 @@ ROLE_RULES = (
         r"\b(planner|operations?|inventory|business|finance|sales|marketing|supply chain|consultant|accountant)\b",
     ),
 )
+# Names are only used to decide which rows count. They never enter a Ticket.
+NAME_HEADER = "Customer Name"
 HEADERS = (
     "Amount",
     "Timestamp",
@@ -138,23 +140,30 @@ def parse_day(value: object) -> date:
 
 
 def parse_rows(rows: Iterable[tuple]) -> list[Ticket]:
+    """Read an export, excluding automation rows before validating ticket fields."""
     iterator = enumerate(rows, 1)
-    required = list(map(clean, HEADERS))
+    required = list(map(clean, (*HEADERS, NAME_HEADER)))
     for number, row in iterator:
         names = list(map(clean, row))
         if all(names.count(h) == 1 for h in required):
-            indexes = [names.index(h) for h in required]
+            *indexes, name_index = [names.index(h) for h in required]
             break
         if number == 20:
             raise ValueError("Expected a unique set of ticket headers in the first 20 rows.")
     else:
         raise ValueError("Missing ticket headers. See the required fields in README.md.")
 
+    return parse_named_rows(
+        (number, tuple(row[i] if i < len(row) else None for i in indexes))
+        for number, row in iterator
+        if name_index < len(row) and clean(row[name_index])
+    )
+
+
+def parse_named_rows(rows: Iterable[tuple[int, tuple]]) -> list[Ticket]:
+    """Validate six reporting fields after the source has checked Customer Name."""
     tickets = []
-    for number, row in iterator:
-        fields = [row[i] if i < len(row) else None for i in indexes]
-        if not any(clean(v) for v in fields):
-            continue
+    for number, fields in rows:
         amount, timestamp, company, title, country, years = fields
         if (
             isinstance(amount, bool)
@@ -181,7 +190,7 @@ def parse_rows(rows: Iterable[tuple]) -> list[Ticket]:
             )
         )
     if not tickets:
-        raise ValueError("No tickets found. Keeping the previous snapshot.")
+        raise ValueError("No named registrations found. Keeping the previous snapshot.")
     return tickets
 
 

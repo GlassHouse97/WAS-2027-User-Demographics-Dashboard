@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import shutil
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from zipfile import BadZipFile
@@ -10,7 +9,7 @@ from zipfile import BadZipFile
 from openpyxl.utils.exceptions import InvalidFileException
 
 from .demo import DEMO_CSV, demo_files
-from .summary import PUBLIC, ROOT, summarize
+from .summary import PUBLIC, summarize
 from .tickets import UNKNOWN, read_tickets
 
 
@@ -24,21 +23,14 @@ def write_data(path: Path, name: str, data: dict) -> None:
     Path(temp.name).replace(path)
 
 
-def build(path: Path, organizer: bool = False) -> None:
+def build(path: Path) -> None:
     tickets = read_tickets(path)
-    snapshot = summarize(tickets, linked=organizer)
-    if organizer:
-        dest = ROOT / "organizer"
-        shutil.copytree(
-            PUBLIC, dest, dirs_exist_ok=True, ignore=shutil.ignore_patterns("snapshot.js")
-        )
-    else:
-        dest = PUBLIC
-        if "groups" in snapshot:
-            raise ValueError("Refusing to publish linked groups.")
-    write_data(dest / "snapshot.js", "SNAPSHOT", snapshot)
+    snapshot = summarize(tickets, linked=False)
+    if "groups" in snapshot:
+        raise ValueError("Refusing to publish linked groups.")
+    write_data(PUBLIC / "snapshot.js", "SNAPSHOT", snapshot)
     print(
-        f"{dest.name}/index.html - {len(tickets)} registrations through {max(t.day for t in tickets)}"
+        f"{PUBLIC.name}/index.html - {len(tickets)} registrations through {max(t.day for t in tickets)}"
     )
     print(
         "Review before publishing:",
@@ -49,22 +41,17 @@ def build(path: Path, organizer: bool = False) -> None:
         sum(t.years is None for t in tickets),
         "missing or invalid experience values.",
     )
-    if organizer:
-        print("Private preview only. Do not deploy or share organizer/.")
 
 
 def main() -> None:
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("workbook", type=Path, nargs="?", help="Private downloaded .xlsx export")
     cli.add_argument(
-        "--organizer", action="store_true", help="Create a local-only preview with linked filters"
-    )
-    cli.add_argument(
         "--sample", action="store_true", help="Regenerate the fictional dashboard data and team CSV"
     )
     args = cli.parse_args()
     if args.sample:
-        if args.workbook or args.organizer:
+        if args.workbook:
             cli.error("Use --sample on its own.")
         summary, csv_data = demo_files()
         DEMO_CSV.parent.mkdir(exist_ok=True)
@@ -72,7 +59,7 @@ def main() -> None:
         write_data(PUBLIC / "sample.js", "SAMPLE", summary)
     elif args.workbook:
         try:
-            build(args.workbook, args.organizer)
+            build(args.workbook)
         except (OSError, ValueError, BadZipFile, InvalidFileException) as exc:
             cli.error(str(exc))
     else:

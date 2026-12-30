@@ -10,6 +10,7 @@ from dashboard.__main__ import build
 from dashboard.summary import sample_tickets, summarize
 from dashboard.tickets import (
     HEADERS,
+    NAME_HEADER,
     UNKNOWN,
     band,
     country_code,
@@ -36,10 +37,26 @@ class ImportTests(unittest.TestCase):
         rows = [
             ("Import status",),
             (),
-            ("Country", " AMOUNT ", "Timestamp", "Title/Role", "Company", HEADERS[-1]),
-            ("U.S.A.", 20, datetime(2026, 9, 2, 18), "Analytics Manager", "West   Works", "0 yrs"),
+            (
+                "Country",
+                " AMOUNT ",
+                "Timestamp",
+                "Customer  NAME ",
+                "Title/Role",
+                "Company",
+                HEADERS[-1],
+            ),
+            (
+                "U.S.A.",
+                20,
+                datetime(2026, 9, 2, 18),
+                "A",
+                "Analytics Manager",
+                "West   Works",
+                "0 yrs",
+            ),
             ("", None),
-            ("UK", 10, "2026-09-03"),
+            ("UK", 10, "2026-09-03", "B"),
         ]
         first, second = parse_rows(iter(rows))
         self.assertEqual(first.day, date(2026, 9, 2))
@@ -52,13 +69,42 @@ class ImportTests(unittest.TestCase):
             ("GB", UNKNOWN, "", None),
         )
 
+    def test_only_named_rows_reach_any_metric_and_names_are_not_deduplicated(self):
+        header = HEADERS + (NAME_HEADER,)
+        named = (15, "2026-10-10", "One", "Data analyst", "Canada", 0, "Example Person")
+        automation = (20, "2026-11-17", "Two", "Manager", "US", 19)
+        rows = [
+            header,
+            named,
+            automation,
+            *(automation + (name,) for name in (None, "", " \t\u00a0 ")),
+            (None, "invalid", None, None, None, None, " "),
+            named,
+        ]
+        tickets = parse_rows(rows)
+        self.assertEqual(len(tickets), 2)
+        self.assertNotIn("Example Person", repr(tickets))
+        for linked in (False, True):
+            self.assertEqual(
+                summarize(tickets, linked=linked),
+                summarize(parse_rows([header, named, named]), linked=linked),
+            )
+        for invalid in (
+            [HEADERS, automation],
+            [header, automation],
+            [header + (NAME_HEADER,), named],
+        ):
+            with self.assertRaises(ValueError):
+                parse_rows(invalid)
+
     def test_invalid_imports_fail_instead_of_counting_partial_data(self):
-        valid = (20, "2026-10-10")
+        header = (NAME_HEADER,) + HEADERS
+        valid = ("Example", 20, "2026-10-10")
         for rows in (
-            [HEADERS[:-1], valid],
-            [HEADERS + ("Country",), valid],
-            [HEADERS, ()],
-            [()] * 20 + [HEADERS, valid],
+            [header[:-1], valid],
+            [header + ("Country",), valid],
+            [header, ()],
+            [()] * 20 + [header, valid],
         ):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 parse_rows(rows)
@@ -67,7 +113,7 @@ class ImportTests(unittest.TestCase):
         ]
         for bad in bad_rows + [(20, None), (20, "bad timestamp"), (20, "2026-02-30")]:
             with self.subTest(row=bad), self.assertRaisesRegex(ValueError, "row 3"):
-                parse_rows([HEADERS, valid, bad])
+                parse_rows([header, valid, ("Example", *bad)])
 
     def test_missing_country_and_experience(self):
         self.assertEqual(country_code("NA"), "NA")  # Namibia
@@ -103,10 +149,10 @@ class SnapshotTests(unittest.TestCase):
                     "Secret",
                     "memo",
                 ),
-                (10, "2026-10-01", " FICTIONAL   org ", "Data Analyst", "Canada", 2),
-                (10, "2026-10-01", "Self-employed", "Professor", "SG", 12),
-                (10, "2026-10-02", "Example Co", "Student", "Singapore", 4),
-                (10, "2026-10-02", None, "Unusual occupation", "Atlantis", None),
+                (10, "2026-10-01", " FICTIONAL   org ", "Data Analyst", "Canada", 2, "B"),
+                (10, "2026-10-01", "Self-employed", "Professor", "SG", 12, "C"),
+                (10, "2026-10-02", "Example Co", "Student", "Singapore", 4, "D"),
+                (10, "2026-10-02", None, "Unusual occupation", "Atlantis", None, "E"),
             ]
         )
 
@@ -175,7 +221,9 @@ class SnapshotTests(unittest.TestCase):
             write.assert_not_called()
 
     def test_missing_experience_and_excessive_date_span(self):
-        tickets = parse_rows([HEADERS, (10, "2026-10-03"), (10, "2030-01-01")])
+        tickets = parse_rows(
+            [(NAME_HEADER, *HEADERS), ("A", 10, "2026-10-03"), ("B", 10, "2030-01-01")]
+        )
         self.assertIsNone(summarize(tickets[:1])["median"])
         with self.assertRaisesRegex(ValueError, "two years"):
             summarize(tickets)

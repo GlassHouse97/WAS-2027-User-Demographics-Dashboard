@@ -2,6 +2,7 @@
   "name": "was-2027-user-demographics-dashboard",
   "private": true,
   "scripts": {
+    "test": "node --test tests/*.test.js tests/*.test.mjs",
     "dev": "wrangler dev --local",
     "check:worker": "wrangler deploy --dry-run"
   },

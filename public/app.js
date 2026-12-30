@@ -128,7 +128,7 @@ function render() {
     }
     $("reset").disabled = !active.length;
     $("status").replaceChildren(
-      node("b", "", demoKit?.label ?? ($("demo").checked ? "Fictional sample" : "Organizer preview")),
+      node("b", "", demoKit?.label ?? ($("demo").checked ? "Fictional sample" : "Organizer view")),
       num(total) +
         " of " +
         registrations(data.total) +
@@ -512,7 +512,7 @@ $("about").onclick = () => {
   const sections = demoKit?.about ?? [
     [
       "What counts as a registration?",
-      "Each positive ticket sale counts once. A purchase may cover someone else or repeat a previous purchase. These numbers describe ticket records and can differ from actual attendance. The date is the latest sale in the imported snapshot.",
+      "Each positive ticket sale with a customer name counts once. Blank names are skipped. Repeat purchases count separately, so registrations may differ from unique attendees. The date is the latest qualifying sale.",
     ],
     [
       "How are the groups defined?",
@@ -570,4 +570,14 @@ $("print").onclick = () => window.print();
 window.addEventListener("beforeprint", drawTimeline);
 window.addEventListener("afterprint", drawTimeline);
 new ResizeObserver(drawTimeline).observe($("plot"));
-load();
+if (demoKit || window.SNAPSHOT) {
+  load();
+} else {
+  $("about").hidden = $("print").hidden = true;
+  text("asOf", "Registration data is unavailable");
+  const panel = node("section", "card unavailable");
+  const retry = node("a", "", "Try again");
+  retry.href = location.pathname;
+  panel.append(node("p", "", "We couldn’t load the ticket summary."), retry);
+  document.querySelector("main").replaceChildren(panel);
+}

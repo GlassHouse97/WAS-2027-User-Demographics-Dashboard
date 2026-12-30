@@ -1,0 +1,121 @@
+.login-scene {
+  height: clamp(215px, 35vh, 330px);
+  background: #142750 url(/assets/summit.svg) center / 100% 100% no-repeat;
+  color: white;
+}
+.login-scene .brand {
+  padding-top: 24px;
+  text-shadow: 0 1px 4px #11234e;
+}
+.login {
+  width: min(424px, 90%);
+  margin: -54px auto 0;
+  padding-bottom: 28px;
+  text-align: center;
+}
+.login .card {
+  padding: 32px clamp(22px, 6vw, 38px) 36px;
+  box-shadow: 0 12px 32px #132e5c12;
+}
+.login-lock {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto;
+  border-radius: 16px;
+}
+.login-lock svg:not(#map) {
+  width: 26px;
+  height: 26px;
+}
+.login h1 {
+  margin: 16px 0 24px;
+  font-size: clamp(24px, 6vw, 30px);
+  letter-spacing: -0.85px;
+}
+.login form {
+  text-align: left;
+}
+.login label {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.login input,
+.login button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 10px;
+}
+.login input {
+  padding: 9px 12px;
+  background: #fff;
+  cursor: text;
+  border: 1px solid #b3bfd4;
+  font-size: 16px;
+}
+.login input:focus {
+  border-color: var(--blue);
+  outline: 3px solid #dce6ff;
+}
+.login input[aria-invalid] {
+  border-color: #be3c38;
+}
+#login-error {
+  margin-top: 10px;
+  color: #a02a28;
+  font-weight: 600;
+}
+.login button {
+  margin-top: 22px;
+  background: var(--blue);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+}
+.login button:hover {
+  background: #284cbe;
+}
+.login a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 14px;
+  color: #294cb5;
+  text-decoration: none;
+  font-weight: 600;
+}
+.login a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .login-scene {
+    height: clamp(175px, 28vh, 240px);
+    background-size: 980px 100%;
+    background-position: 60% center;
+  }
+  .login-scene .brand {
+    padding-top: 18px;
+    font-size: clamp(14px, 4.3vw, 19px);
+  }
+  .login {
+    margin-top: -34px;
+  }
+}
+@media (max-height: 550px) {
+  .login-scene {
+    height: 124px;
+  }
+  .login {
+    margin-top: -30px;
+  }
+  .login-lock {
+    display: none;
+  }
+  .login .card {
+    padding-block: 14px 22px;
+  }
+}

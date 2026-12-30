@@ -26,28 +26,6 @@
           : "Drop the file again after saving to see your latest changes.";
       byId("status").replaceChildren(tag, message);
     },
-    about: [
-      [
-        "Using your Excel file",
-        "Edit the Registrations tab in WAS-2027-demo.xlsx and save it. Click Open Excel file or drag the saved workbook onto this page. Each time you reopen the dashboard, choose your file again to see your edits.",
-      ],
-      [
-        "The demo",
-        "The starting workbook contains 350 fictional registrations. Each row counts once. Your file stays in this tab and nothing is uploaded.",
-      ],
-      [
-        "Your version",
-        "Countries determine regions. Role groups come straight from the sheet. Each organization ID counts once. The median includes zero years and skips empty cells.",
-      ],
-      [
-        "The charts",
-        "The map and breakdowns respond to one another. The headline figures and timeline cover the entire workbook.",
-      ],
-      [
-        "Credits",
-        "Map data by Natural Earth. Flags by flag-icons. Local spreadsheet reading by SheetJS Community Edition. Fonts by Nunito and Open Sans.",
-      ],
-    ],
   });
 
   function showError(message) {

@@ -124,11 +124,6 @@
     }
   }
 
-  document.getElementById("about").addEventListener("click", () => {
-    document.querySelector("#content p:last-child").textContent =
-      "The dashboard reads ticket summaries from Google Sheets. It checks for updates every 15 minutes. " +
-      "The sample is fictional. Map data comes from Natural Earth.";
-  });
   button.addEventListener("click", () => refresh(true));
   sample.addEventListener("change", updateStatus);
   updateStatus();

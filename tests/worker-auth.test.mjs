@@ -62,11 +62,19 @@ function fixture() {
 
 const endpoints = ["/api/admin/summary", "/api/admin/summary?refresh=1", "/admin/snapshot.js"];
 
+function assertDashboardTools(html) {
+  const tools = html.match(/<nav\b[^>]*>(.*?)<\/nav>/s)?.[1] ?? "";
+  assert.doesNotMatch(tools, /id="about"|About the data/i);
+  assert.match(tools, /<button\b[^>]*id="print"[^>]*>.*?Print summary\s*<\/button>/s);
+}
+
 test("the public dashboard and data endpoints cannot switch into organizer mode", async () => {
   const { send, signIn } = fixture();
   const page = await send("/");
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /id="total"/);
+  const html = await page.text();
+  assert.match(html, /id="total"/);
+  assertDashboardTools(html);
   for (const cookie of [undefined, await signIn()]) {
     for (const path of ["/api/summary?organizer=1", "/snapshot.js?organizer=1"]) {
       const response = await send(path, { cookie });
@@ -135,6 +143,7 @@ test("an authenticated session opens the organizer page and logout clears the co
   assert.match(page.headers.get("cache-control"), /no-store/i);
   const html = await page.text();
   assert.match(html, /id="total"/);
+  assertDashboardTools(html);
   assert.doesNotMatch(html, /action="\/admin\/login"/);
   const logout = await send("/admin/logout", { cookie, form: {} });
   assert.equal(logout.status, 303);

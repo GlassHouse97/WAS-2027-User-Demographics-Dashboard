@@ -38,7 +38,9 @@ For local testing on a private machine, an optional `.dev.vars` file next to `wr
 | Runtime secret | Value | When absent |
 | --- | --- | --- |
 | `ADMIN_PASSWORD` | A unique password shared privately with organizers | Organizer sign-in is disabled. |
-| `WAS_TICKET_SHEET` | The spreadsheet ID between `/d/` and `/edit` in the file address | Only the bundled public snapshot is available. |
+| `WAS_TICKET_SHEET` | Paste the full Google Sheets sharing link for the Ticket Sales spreadsheet. The file ID between `/d/` and `/edit` also works. | Only the bundled public snapshot is available. |
+
+Use one **Secret** per row. Paste just the value, without quotes or a `NAME=` prefix. Copy the link directly from the spreadsheet. A Drive folder link will not work.
 
 The live connection reads Ticket Sales with GET requests only. It never writes to the spreadsheet. While open, the dashboard checks for updates every 15 minutes. The refresh button requests an immediate check. If Google restricts access, use an approved private connection. Keep the sheet's sharing settings intact.
 

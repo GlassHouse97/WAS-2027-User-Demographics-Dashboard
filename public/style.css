@@ -131,13 +131,6 @@ nav button {
   font-size: 13px;
   color: #fff;
 }
-#about {
-  text-shadow: 0 1px 3px #0c224c;
-}
-#about:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 #print {
   border: 1px solid #ffffff60;
   padding: 9px 15px;
@@ -768,17 +761,6 @@ dialog .heading {
   font-size: 14px;
   color: #435774;
   line-height: 1.65;
-}
-#content h3 {
-  font: 800 16px var(--title);
-  color: var(--ink);
-  margin: 16px 0 4px;
-}
-#content h3:first-child {
-  margin-top: 0;
-}
-#content a {
-  color: #365cdb;
 }
 #bigMap {
   width: min(95vw, 186vh);

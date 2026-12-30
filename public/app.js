@@ -508,36 +508,6 @@ function showDialog(title, children) {
   modal.showModal();
   modal.scrollTop = 0;
 }
-$("about").onclick = () => {
-  const sections = demoKit?.about ?? [
-    [
-      "What counts as a registration?",
-      "Each positive ticket sale with a customer name counts once. Blank names are skipped. Repeat purchases count separately, so registrations may differ from unique attendees. The date is the latest qualifying sale.",
-    ],
-    [
-      "How are the groups defined?",
-      "Countries reflect the country entered at checkout. Regions group them by continent. Organizations count distinct company entries after removing blanks and common placeholders. Variations in spelling may count separately.",
-    ],
-    [
-      "Roles and experience",
-      "Keyword rules group each job title once, so some classifications may be imperfect. Experience is measured in years of analytics work. Zero counts as a response. The median uses reported numeric values only.",
-    ],
-    [
-      "How to explore",
-      data.groups
-        ? "Use the filters together or select marks on the charts. The count above the map shows all matches. Each chart keeps the other two filters so you can compare alternatives. The four headline figures and timeline are always event totals."
-        : "Choose a country, region, role or experience band to see its share. Each breakdown is separate to avoid revealing how an individual answered other questions. Switch on sample data to try combined filters.",
-    ],
-    [
-      "Data sources",
-      "The summit team refreshes the ticket snapshot from an Excel export. The sample is entirely fictional. No purchaser names, employers, payment amounts or original job titles are displayed. Map data comes from Natural Earth.",
-    ],
-  ];
-  showDialog(
-    "About the data",
-    sections.flatMap(([title, copy]) => [node("h3", "", title), node("p", "", copy)]),
-  );
-};
 if (!demoKit) $("demo").onchange = load;
 $("reset").onclick = reset;
 $("byCountry").onclick = () => {
@@ -573,7 +543,7 @@ new ResizeObserver(drawTimeline).observe($("plot"));
 if (demoKit || window.SNAPSHOT) {
   load();
 } else {
-  $("about").hidden = $("print").hidden = true;
+  $("print").hidden = true;
   text("asOf", "Registration data is unavailable");
   const panel = node("section", "card unavailable");
   const retry = node("a", "", "Try again");

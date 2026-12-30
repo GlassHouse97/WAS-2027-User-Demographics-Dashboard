@@ -21,19 +21,19 @@ For local testing on a private machine, an optional `.dev.vars` file next to `wr
 
 ## Publish through GitHub and Cloudflare
 
-1. In [Workers & Pages](https://developers.cloudflare.com/workers/ci-cd/builds/), choose **Create application** and connect GitHub. Select `GlassHouse97/WAS-2027-User-Demographics-Dashboard`. Use one dashboard Worker separate from the submission site.
+1. In [Workers & Pages](https://developers.cloudflare.com/workers/ci-cd/builds/), open the existing `was-demographics-dash` Worker. Under **Settings → Build**, verify the connected GitHub repository is `GlassHouse97/WAS-2027-User-Demographics-Dashboard`.
 2. Apply these [Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
 
    | Setting | Value |
    | --- | --- |
-   | Worker name | `was-2027-user-demographics-dashboard` |
+   | Worker name | `was-demographics-dash` |
    | Production branch | `main` |
    | Root directory | Repository root (default) |
    | Build command | Leave blank |
    | Deploy command | `npx wrangler deploy` |
 
-3. Confirm the Worker name matches [wrangler.jsonc](../wrangler.jsonc). Leave preview builds off. **Save and Deploy** publishes the bundled public snapshot at the Worker's HTTPS `workers.dev` address. With automatic deployments enabled, pushes to `main` also deploy.
-4. In the Worker's **Settings → Variables and Secrets**, choose **Add** and select **Secret** for each of the two [runtime secrets](https://developers.cloudflare.com/workers/configuration/secrets/) below. Build variables cannot supply these values to the running Worker. Select **Deploy** to apply the changes.
+3. Confirm the Worker name matches [wrangler.jsonc](../wrangler.jsonc). With automatic deployments enabled, pushes to `main` deploy both dashboards to the same Worker. Leave preview builds off.
+4. The two [runtime secrets](https://developers.cloudflare.com/workers/configuration/secrets/) below are managed in the Worker's **Settings → Variables and Secrets**. They persist across code deployments. If a secret is missing, choose **Add**, select **Secret**, enter its name and value, then select **Deploy**. Keep both values out of Git and Wrangler's `vars` block.
 
 | Runtime secret | Value | When absent |
 | --- | --- | --- |

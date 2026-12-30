@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "was-2027-user-demographics-dashboard",
+  "name": "was-demographics-dash",
   "main": "src/index.js",
   "compatibility_flags": ["nodejs_compat", "fetch_redirect_error"],
   "compatibility_date": "2026-12-01",
